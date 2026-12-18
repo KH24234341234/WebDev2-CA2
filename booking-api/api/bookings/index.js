@@ -40,5 +40,49 @@ router.post('/', (req, res) => {
     res.status(201).json(newBooking);
 });
 
+// Update an existing booking
+router.put('/:id', (req, res) => {
+    const { id } = req.params;
+    const bookingIndex = bookingData.bookings.findIndex(
+        booking => booking.id === id
+    );
+
+    if (bookingIndex === -1) {
+        return res.status(404).json({
+            status: 404,
+            message: 'Booking not found'
+        });
+    }
+
+    const updatedBooking = {
+        ...bookingData.bookings[bookingIndex],
+        ...req.body,
+        id
+    };
+
+    bookingData.bookings[bookingIndex] = updatedBooking;
+    res.json(updatedBooking);
+});
+
+// Delete a booking
+router.delete('/:id', (req, res) => {
+    const { id } = req.params;
+    const bookingIndex = bookingData.bookings.findIndex(
+        booking => booking.id === id
+    );
+
+    if (bookingIndex === -1) {
+        return res.status(404).json({
+            status: 404,
+            message: 'Booking not found'
+        });
+    }
+
+    bookingData.bookings.splice(bookingIndex, 1);
+    bookingData.total_results--;
+
+    res.status(204).send();
+});
+
 
 export default router;
