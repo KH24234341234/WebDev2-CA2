@@ -1,0 +1,33 @@
+{
+  "name": "webdev2-ca2",
+  "version": "1.0.0",
+  "description": "Ca2 Keelan Holmes Booking System",
+  "main": "index.js",
+  "scripts": {
+    "start": "babel-node index.js",
+    "dev": "nodemon --exec npm start"
+  },
+
+
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KH24234341234/WebDev2-CA2.git"
+  },
+  "author": "KeelanHolmes20107672",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/KH24234341234/WebDev2-CA2/issues"
+  },
+  "homepage": "https://github.com/KH24234341234/WebDev2-CA2#readme",
+  "devDependencies": {
+    "@babel/core": "^8.1.8",
+    "@babel/eslint-parser": "^8.1.8",
+    "@babel/node": "^8.1.5",
+    "@babel/preset-env": "^8.1.5",
+    "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}
