@@ -2,7 +2,10 @@ import express from 'express';
 import Booking from './bookingModel';
 import asyncHandler from 'express-async-handler';
 
-...
+//MAKE SURE THIS IS ABOVE EVERYTHING , CRASHES OTHERWISE....
+const router = express.Router();
+
+
 
 // create a booking
 router.post('/', asyncHandler(async (req, res) => {
@@ -11,10 +14,6 @@ router.post('/', asyncHandler(async (req, res) => {
 }));
 
 
-
-
-
-const router = express.Router();
 
 // Get all bookings
 router.get('/', async (req, res) => {
