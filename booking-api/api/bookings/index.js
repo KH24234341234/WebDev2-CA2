@@ -1,88 +1,58 @@
-import { v4 as uuidv4 } from 'uuid';
-
 import express from 'express';
-import { bookingData } from './bookingData';
+import Booking from './bookingModel';
 
 const router = express.Router();
 
 // Get all bookings
-router.get('/', (req, res) => {
-    res.json(bookingData);
+router.get('/', async (req, res) => {
+    const bookings = await Booking.find();
+    res.status(200).json(bookings);
 });
 
-// Get booking details
-router.get('/:id', (req, res) => {
-    const { id } = req.params;
-    const booking = bookingData.bookings.find(booking => booking.id === id);
+// Create a booking
+router.post('/', async (req, res) => {
+    const now = new Date().toISOString();
 
-    if (!booking) {
-        return res.status(404).json({ status: 404, message: 'Booking not found' });
-    }
+    const booking = await Booking({
+        ...req.body,
+        created_at: now,
+        updated_at: now
+    }).save();
 
-    return res.status(200).json(booking);
-});
-// Add a booking
-router.post('/', (req, res) => {
-    const { customerName, service, date, time, status } = req.body;
-
-    const newBooking = {
-        id: uuidv4(),
-        customerName,
-        service,
-        date,
-        time,
-        status
-    };
-
-    bookingData.bookings.push(newBooking);
-    bookingData.total_results++;
-
-    res.status(201).json(newBooking);
+    res.status(201).json(booking);
 });
 
-// Update an existing booking
-router.put('/:id', (req, res) => {
-    const { id } = req.params;
-    const bookingIndex = bookingData.bookings.findIndex(
-        booking => booking.id === id
+// Update a booking
+router.put('/:id', async (req, res) => {
+    const { _id, created_at, updated_at, ...updates } = req.body;
+
+    const result = await Booking.updateOne(
+        { _id: req.params.id },
+        {
+            $set: {
+                ...updates,
+                updated_at: new Date().toISOString()
+            }
+        }
     );
 
-    if (bookingIndex === -1) {
-        return res.status(404).json({
-            status: 404,
-            message: 'Booking not found'
-        });
+    if (result.matchedCount) {
+        res.status(200).json({ code: 200, msg: 'Booking updated successfully' });
+    } else {
+        res.status(404).json({ code: 404, msg: 'Unable to find booking' });
     }
-
-    const updatedBooking = {
-        ...bookingData.bookings[bookingIndex],
-        ...req.body,
-        id
-    };
-
-    bookingData.bookings[bookingIndex] = updatedBooking;
-    res.json(updatedBooking);
 });
 
 // Delete a booking
-router.delete('/:id', (req, res) => {
-    const { id } = req.params;
-    const bookingIndex = bookingData.bookings.findIndex(
-        booking => booking.id === id
-    );
+router.delete('/:id', async (req, res) => {
+    const result = await Booking.deleteOne({ _id: req.params.id });
 
-    if (bookingIndex === -1) {
-        return res.status(404).json({
-            status: 404,
-            message: 'Booking not found'
-        });
+    if (result.deletedCount) {
+        res.status(204).send();
+    } else {
+        res.status(404).json({ code: 404, msg: 'Unable to find booking' });
     }
-
-    bookingData.bookings.splice(bookingIndex, 1);
-    bookingData.total_results--;
-
-    res.status(204).send();
 });
 
-
 export default router;
+

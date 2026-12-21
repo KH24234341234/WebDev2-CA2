@@ -1,6 +1,8 @@
 import dotenv from 'dotenv';
 import express from 'express';
 import bookingsRouter from './api/bookings';
+import './db';
+
 
 dotenv.config();
 
