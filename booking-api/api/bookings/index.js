@@ -1,5 +1,18 @@
 import express from 'express';
 import Booking from './bookingModel';
+import asyncHandler from 'express-async-handler';
+
+...
+
+// create a booking
+router.post('/', asyncHandler(async (req, res) => {
+    const booking = await Booking(req.body).save();
+    res.status(201).json(booking);
+}));
+
+
+
+
 
 const router = express.Router();
 
@@ -9,18 +22,7 @@ router.get('/', async (req, res) => {
     res.status(200).json(bookings);
 });
 
-// Create a booking
-router.post('/', async (req, res) => {
-    const now = new Date().toISOString();
 
-    const booking = await Booking({
-        ...req.body,
-        created_at: now,
-        updated_at: now
-    }).save();
-
-    res.status(201).json(booking);
-});
 
 // Update a booking
 router.put('/:id', async (req, res) => {
