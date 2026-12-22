@@ -4,6 +4,7 @@ import bookingsRouter from './api/bookings';
 import './db';
 import cors from 'cors';
 import usersRouter from './api/users';
+import authenticate from './authenticate';
 
 dotenv.config();
 
@@ -26,12 +27,16 @@ app.use(express.static('public'));
 
 app.use(express.json());
 
-app.use(errHandler);
 
-app.use('/api/bookings', bookingsRouter);
+//app.use('/api/bookings', bookingsRouter);
+
+app.use("/api/bookings", authenticate, bookingsRouter);
+
 
 //Users router
 app.use('/api/users', usersRouter);
+
+app.use(errHandler);
 
 
 app.listen(port, () => {
