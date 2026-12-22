@@ -3,7 +3,7 @@ import express from 'express';
 import bookingsRouter from './api/bookings';
 import './db';
 import cors from 'cors';
-
+import usersRouter from './api/users';
 
 dotenv.config();
 
@@ -29,6 +29,10 @@ app.use(express.json());
 app.use(errHandler);
 
 app.use('/api/bookings', bookingsRouter);
+
+//Users router
+app.use('/api/users', usersRouter);
+
 
 app.listen(port, () => {
   console.info(`Server running at ${port}`);
