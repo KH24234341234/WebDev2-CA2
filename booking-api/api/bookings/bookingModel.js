@@ -15,7 +15,11 @@ const BookingSchema = new Schema({
   },
   status: { type: String, enum: ['confirmed', 'pending', 'cancelled'] },
   created_at: Date,
-  updated_at: Date
+  updated_at: Date,
+  userId: {
+    type: Schema.Types.ObjectId,
+    ref: 'User'
+},
 });
 
 const dateValidator = (date) => {

@@ -15,10 +15,12 @@ router.post('/', asyncHandler(async (req, res) => {
 
 
 
+
+
 // Get all bookings
-router.get('/', async (req, res) => {
-    const bookings = await Booking.find();
-    res.status(200).json(bookings);
+router.get("/", async (req, res) => {
+  const bookings = await Booking.find().populate("userId", "username");
+  res.status(200).json(bookings);
 });
 
 
@@ -54,6 +56,15 @@ router.delete('/:id', async (req, res) => {
         res.status(404).json({ code: 404, msg: 'Unable to find booking' });
     }
 });
+
+// Get a user's bookings
+router.get("/user/:uid", async (req, res) => {
+  const bookings = await Booking.find({ userId: req.params.uid })
+    .populate("userId", "username");
+
+  res.status(200).json(bookings);
+});
+
 
 export default router;
 
